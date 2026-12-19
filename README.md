@@ -103,6 +103,18 @@ pnpm start
 - `GET /api/rating`: Fetches ratings for a specific joke.
 - `GET /api/revalidate`: Revalidate a page (default to home page).
 
+## Daily Push Notification
+
+The joke of the day is pushed to all subscribers by the GitHub Actions workflow `.github/workflows/daily-notification.yml`, which runs `scripts/send-daily-notification.mjs` every day at 09:00 (Asia/Taipei). It can also be started manually from the Actions tab, with an optional dry run.
+
+The workflow needs these repository secrets: `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`. The repository variable `VAPID_SUBJECT` (a `mailto:` or `https:` contact URL) is optional.
+
+To run it locally with the same environment variables set:
+
+```sh
+DRY_RUN=1 pnpm notify
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

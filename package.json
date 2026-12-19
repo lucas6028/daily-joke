@@ -10,7 +10,8 @@
     "cypress:open": "cypress open",
     "test:prettier": "prettier -c '**/*.{js,jsx,ts,tsx,css,md,mdx,json}'",
     "format": "prettier --write '**/*.{js,jsx,ts,tsx,css,md,mdx,json}'",
-    "test": "jest"
+    "test": "jest",
+    "notify": "node scripts/send-daily-notification.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^15.5.19",
